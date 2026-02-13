@@ -1,26 +1,88 @@
-@import "tailwindcss";
+/* ファイル配置先: src/app/globals.css */
+/* （既存のglobals.cssを丸ごと置き換えてください） */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #FDF8F3;
+  --bg-warm: #FAF0E6;
+  --bg-latte: #F5EBE0;
+  --bg-card: #FFFFFF;
+  --caramel: #C4893B;
+  --caramel-soft: #F7E8D0;
+  --caramel-deep: #A8702E;
+  --caramel-gold: #D4A04A;
+  --milk: #EDE0D4;
+  --milk-dark: #D5C4B0;
+  --brown: #6B4D30;
+  --brown-soft: #8B6B4A;
+  --tea: #B08968;
+  --tea-soft: #E6D5C3;
+  --foam: #FFF8F0;
+  --pink: #D4917B;
+  --pink-soft: #F7E6DF;
+  --mint: #8AAE92;
+  --mint-soft: #E8F2EA;
+  --text: #3E2E1E;
+  --text-sub: #8B7B6B;
+  --text-muted: #BBA998;
+  --border: rgba(107, 77, 48, 0.08);
+  --shadow: 0 2px 16px rgba(180, 137, 59, 0.06);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic Pro', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--caramel) !important;
+  box-shadow: 0 0 0 3px var(--caramel-soft) !important;
+  outline: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+::-webkit-scrollbar {
+  width: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes floatDown {
+  0% { transform: translateY(-10px); opacity: 0; }
+  10% { opacity: 0.12; }
+  90% { opacity: 0.08; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }

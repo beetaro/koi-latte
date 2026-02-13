@@ -1,0 +1,9 @@
+{
+  "name": "恋ラテ",
+  "short_name": "恋ラテ",
+  "description": "恋愛のノイズキャンセリング",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF8F3",
+  "theme_color": "#C4893B"
+}
