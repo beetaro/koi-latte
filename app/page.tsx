@@ -562,7 +562,7 @@ function MyakuResultScreen({ onNavigate, result, hasAisho }: {
   return (
     <AppShell title="脈あり度 結果" onBack={() => onNavigate(SCREENS.MYAKU)} screen={SCREENS.MYAKU} onNavigate={onNavigate}>
       <div style={{ padding: "8px 24px" }}>
-        <div style={{ marginBottom: 12 }}><ScoreCircle score={total} label="脈あり度" sub={phase?.description.slice(0, 25) + "…" ?? ""} /></div>
+        <div style={{ marginBottom: 12 }}><ScoreCircle score={total} label="脈あり度" sub={(phase?.description.slice(0, 25) ?? "") + "…"} /></div>
         <Card style={{ marginBottom: 12 }}>
           <p style={{ fontSize: 12, color: theme.textSub, marginBottom: 14, fontWeight: 600 }}>スコア内訳</p>
           {[{ label: "行動スコア（70%）", score: behavior, color: theme.caramel }, { label: "関係進展スコア（30%）", score: progress, color: theme.pink }].map((item, i) => (
